@@ -63,6 +63,17 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API05_listsArePrivate() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var alice = create(t, "alice", "Атлас", 2);
+            var bob = create(t, "bob", "Атлас", 2);
+            assertNotEquals(alice.get("id"), bob.get("id"));
+            assertEquals(App.JSON.createArrayNode().add(alice), body(t.request("GET", ORDERS, "alice", null), 200));
+            assertEquals(App.JSON.createArrayNode().add(bob), body(t.request("GET", ORDERS, "bob", null), 200));
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
