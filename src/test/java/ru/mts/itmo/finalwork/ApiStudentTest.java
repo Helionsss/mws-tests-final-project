@@ -29,6 +29,20 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API03_anotherUserCannotRead() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            String title = "Личный дневник";
+            var order = create(t, "alice", title, 1);
+            String path = ORDERS + "/" + order.get("id").asText();
+            var response = t.request("GET", path, "bob", null);
+            var denied = error(response, 403, "FORBIDDEN");
+            assertFalse(denied.toString().contains(title));
+            assertFalse(denied.toString().contains(order.get("id").asText()));
+            assertEquals(order, body(t.request("GET", path, "alice", null), 200));
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
