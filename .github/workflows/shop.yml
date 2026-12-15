@@ -1,0 +1,49 @@
+name: Verify shop orders
+on:
+  push:
+    branches: [main, verify-failure]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: RunChecks
+        options: [full, failure, smoke, preflight]
+        default: full
+        required: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    name: Verify orders on Ubuntu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECK_MODE: ${{ inputs.mode || (github.ref == 'refs/heads/verify-failure' && 'failure') || (github.event_name == 'pull_request' && 'smoke') || 'full' }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile tests and install Chromium
+        run: |
+          mvn -version
+          mvn -B -ntp test-compile exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+      - name: Run ${{ env.CHECK_MODE }} checks
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: java tools/RunChecks.java "$CHECK_MODE"
+      - name: Save logs, JUnit and Allure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-${{ env.CHECK_MODE }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
