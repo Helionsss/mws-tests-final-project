@@ -1,0 +1,6 @@
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UnitStudentTest" time="0.41" tests="3" errors="0" skipped="0" failures="0">
+  <testcase name="UT02_discountBoundary" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.0" />
+  <testcase name="UT01_oneItemPrice" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.0" />
+  <testcase name="UT03_invalidQuantityDoesNotWrite" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.406">
+    </testcase>
+</testsuite>

@@ -1,0 +1,9 @@
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.ApiStudentTest" time="0.097" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="API07_missingAndUnknownTokens" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.03" />
+  <testcase name="API03_anotherUserCannotRead" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.007" />
+  <testcase name="API05_listsArePrivate" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.007" />
+  <testcase name="API02_invalidQuantityIsRejected" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.004" />
+  <testcase name="API01_createOrderOverHttp" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.004" />
+  <testcase name="API06_cancelOnlyOwnNewOrder" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.01" />
+  <testcase name="API04_titleAndQuantityBoundaries" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.025" />
+</testsuite>

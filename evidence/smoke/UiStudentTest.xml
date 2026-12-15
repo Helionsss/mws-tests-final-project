@@ -1,0 +1,4 @@
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UiStudentTest" time="2.161" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="UI01_createAndCancelInBrowser" classname="ru.mts.itmo.finalwork.UiStudentTest" time="2.122">
+    </testcase>
+</testsuite>
