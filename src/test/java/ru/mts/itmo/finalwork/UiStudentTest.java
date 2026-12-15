@@ -40,4 +40,22 @@ class UiStudentTest {
             assertThat(details).containsText(id);
         }
     }
+
+    @Test
+    void UI02_showServerValidationError() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var page = t.page();
+            page.getByLabel("Название заказа").fill("");
+            var response = page.waitForResponse(
+                r -> r.url().equals(t.app.baseUrl() + "/api/orders") && r.request().method().equals("POST"),
+                () -> page.getByText("Создать заказ").click());
+            assertEquals(400, response.status());
+            var error = App.JSON.readTree(response.text());
+            assertEquals("VALIDATION", error.path("code").asText());
+            String message = "Название: от 1 до 80 символов после удаления пробелов по краям";
+            assertEquals(message, error.path("message").asText());
+            assertThat(page.getByRole(AriaRole.ALERT)).hasText(message);
+            assertThat(page.locator("#orders tr")).hasCount(0);
+        }
+    }
 }
