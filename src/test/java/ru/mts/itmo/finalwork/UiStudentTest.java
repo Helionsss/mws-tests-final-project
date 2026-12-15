@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @Tag("ui")
 class UiStudentTest {
     @Test
+    @Tag("smoke")
     void UI01_createAndCancelInBrowser() throws Exception {
         try (TestSupport t = new TestSupport()) {
             var page = t.page();

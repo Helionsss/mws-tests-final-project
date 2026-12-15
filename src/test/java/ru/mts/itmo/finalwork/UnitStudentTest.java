@@ -13,6 +13,7 @@ class UnitStudentTest {
     }
 
     @Test
+    @Tag("smoke")
     void UT02_discountBoundary() {
         assertAll(
             () -> assertEquals(2000, OrderService.totalRub(2)),

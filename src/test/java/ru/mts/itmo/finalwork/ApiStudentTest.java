@@ -30,6 +30,7 @@ class ApiStudentTest {
     }
 
     @Test
+    @Tag("smoke")
     void API03_anotherUserCannotRead() throws Exception {
         try (TestSupport t = new TestSupport()) {
             String title = "Личный дневник";
