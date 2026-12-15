@@ -43,6 +43,26 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API04_titleAndQuantityBoundaries() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            assertEquals(1000, create(t, "alice", " Я ", 1).get("totalRub").longValue());
+            assertEquals(4500, create(t, "alice", " " + "Я".repeat(80) + " ", 5).get("totalRub").longValue());
+            var before = body(t.request("GET", ORDERS, "alice", null), 200);
+            assertTrue(before.isArray());
+            assertEquals(2, before.size());
+            for (String invalid : new String[] {
+                payload(" ", 1), payload("Я".repeat(81), 1), payload("Я", 0), payload(null, 1),
+                "", "{", "{}", "{\"title\":\"Я\"}", "{\"quantity\":1}", payload("Я", 1) + "{}",
+                "{\"title\":\"Я\",\"quantity\":null}", "{\"title\":\"Я\",\"quantity\":1.5}",
+                "{\"title\":\"Я\",\"quantity\":\"1\"}", "{\"title\":123,\"quantity\":1}"
+            }) {
+                error(t.request("POST", ORDERS, "alice", invalid), 400, "VALIDATION");
+                assertEquals(before, body(t.request("GET", ORDERS, "alice", null), 200), invalid);
+            }
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
