@@ -31,6 +31,13 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Use a Maven Central mirror when rate limited
+        run: |
+          url="https://repo.maven.apache.org/maven2/org/codehaus/mojo/exec-maven-plugin/3.5.0/exec-maven-plugin-3.5.0.pom"
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$url")
+          if [ "$status" = "429" ]; then
+            echo "MAVEN_ARGS=--settings $GITHUB_WORKSPACE/.github/maven-mirror.xml" >> "$GITHUB_ENV"
+          fi
       - name: Compile tests and install Chromium
         run: |
           mvn -version
