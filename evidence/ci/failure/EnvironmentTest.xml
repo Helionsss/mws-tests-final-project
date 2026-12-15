@@ -1,0 +1,17 @@
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.EnvironmentTest" time="0.434" tests="3" errors="0" skipped="0" failures="1">
+  <testcase name="httpAndRealDatabase" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.018" />
+  <testcase name="pipelineSignal" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.007">
+    <failure message="Контролируемое падение CI: demo.fail=true ==&gt; expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Контролируемое падение CI: demo.fail=true ==&gt; expected: &lt;false&gt; but was: &lt;true&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.mts.itmo.finalwork.EnvironmentTest.pipelineSignal(EnvironmentTest.java:15)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="browserCanOpenApplication" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.389" />
+</testsuite>
