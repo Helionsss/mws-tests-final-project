@@ -21,4 +21,12 @@ class UnitStudentTest {
             () -> assertEquals(4500, OrderService.totalRub(5))
         );
     }
+
+    @Test
+    void UT03_invalidQuantityDoesNotWrite() {
+        OrderRepository repository = mock(OrderRepository.class);
+        OrderService service = new OrderService(repository);
+        assertThrows(IllegalArgumentException.class, () -> service.create("alice", "Книга", 0));
+        verifyNoInteractions(repository);
+    }
 }
