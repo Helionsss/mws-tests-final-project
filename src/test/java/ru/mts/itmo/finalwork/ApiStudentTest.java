@@ -93,6 +93,21 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API07_missingAndUnknownTokens() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var order = create(t, "alice", "Атлас", 3);
+            String path = ORDERS + "/" + order.get("id").asText();
+            for (String user : new String[]{null, "unknown"}) {
+                error(t.request("GET", ORDERS, user, null), 401, "UNAUTHORIZED");
+                error(t.request("POST", ORDERS, user, payload("Я", 1)), 401, "UNAUTHORIZED");
+                error(t.request("GET", path, user, null), 401, "UNAUTHORIZED");
+                error(t.request("POST", path + "/cancel", user, null), 401, "UNAUTHORIZED");
+            }
+            assertEquals(App.JSON.createArrayNode().add(order), body(t.request("GET", ORDERS, "alice", null), 200));
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
