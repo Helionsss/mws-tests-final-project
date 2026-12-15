@@ -1,0 +1,53 @@
+package ru.mts.itmo.finalwork;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import java.net.http.HttpResponse;
+import java.util.UUID;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+@Tag("assignment")
+@Tag("api")
+class ApiStudentTest {
+    @Test
+    void API01_createOrderOverHttp() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var order = create(t, "alice", "  Книга  ", 3);
+            assertEquals(2700, order.path("totalRub").longValue());
+            String path = ORDERS + "/" + order.get("id").asText();
+            assertEquals(order, body(t.request("GET", path, "alice", null), 200));
+        }
+    }
+
+    private static final String ORDERS = "/api/orders";
+
+    private static String payload(String title, int quantity) throws Exception {
+        return App.JSON.writeValueAsString(App.JSON.createObjectNode().put("title", title).put("quantity", quantity));
+    }
+
+    private static JsonNode body(HttpResponse<String> response, int status) throws Exception {
+        assertEquals(status, response.statusCode(), response::body);
+        return App.JSON.readTree(response.body());
+    }
+
+    private static JsonNode error(HttpResponse<String> response, int status, String code) throws Exception {
+        var problem = body(response, status);
+        assertEquals(code, problem.path("code").asText());
+        assertTrue(problem.path("message").isTextual() && !problem.get("message").asText().isBlank());
+        assertEquals(2, problem.size(), "Ожидаются только code и message");
+        return problem;
+    }
+
+    private static JsonNode create(TestSupport t, String user, String title, int quantity) throws Exception {
+        var order = body(t.request("POST", ORDERS, user, payload(title, quantity)), 201);
+        String id = order.path("id").asText();
+        assertEquals(UUID.fromString(id).toString(), id);
+        assertEquals(user, order.path("owner").asText());
+        assertEquals(title.strip(), order.path("title").asText());
+        assertTrue(order.path("quantity").isIntegralNumber());
+        assertEquals(quantity, order.path("quantity").longValue());
+        assertTrue(order.path("totalRub").isIntegralNumber());
+        assertEquals("NEW", order.path("status").asText());
+        return order;
+    }
+}
