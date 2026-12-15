@@ -74,6 +74,25 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API06_cancelOnlyOwnNewOrder() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var order = create(t, "alice", "Атлас", 3);
+            String path = ORDERS + "/" + order.get("id").asText();
+            String cancel = path + "/cancel";
+            error(t.request("POST", cancel, "bob", null), 403, "FORBIDDEN");
+            assertEquals(order, body(t.request("GET", path, "alice", null), 200));
+            var cancelled = body(t.request("POST", cancel, "alice", null), 200);
+            assertEquals("CANCELLED", cancelled.path("status").asText());
+            assertEquals(order.get("id"), cancelled.get("id"));
+            error(t.request("POST", cancel, "alice", null), 409, "ALREADY_CANCELLED");
+            assertEquals(cancelled, body(t.request("GET", path, "alice", null), 200));
+            String missing = ORDERS + "/" + UUID.randomUUID();
+            error(t.request("GET", missing, "alice", null), 404, "NOT_FOUND");
+            error(t.request("POST", missing + "/cancel", "alice", null), 404, "NOT_FOUND");
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
