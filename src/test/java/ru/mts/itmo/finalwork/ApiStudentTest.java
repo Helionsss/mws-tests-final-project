@@ -19,6 +19,16 @@ class ApiStudentTest {
         }
     }
 
+    @Test
+    void API02_invalidQuantityIsRejected() throws Exception {
+        try (TestSupport t = new TestSupport()) {
+            var before = body(t.request("GET", ORDERS, "alice", null), 200);
+            assertTrue(before.isArray() && before.isEmpty());
+            error(t.request("POST", ORDERS, "alice", payload("Атлас", 6)), 400, "VALIDATION");
+            assertEquals(before, body(t.request("GET", ORDERS, "alice", null), 200));
+        }
+    }
+
     private static final String ORDERS = "/api/orders";
 
     private static String payload(String title, int quantity) throws Exception {
