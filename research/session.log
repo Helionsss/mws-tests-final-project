@@ -1,0 +1,28 @@
+10:17:55.148984 start 2026-12-14 141.0.7390.37
+10:17:55.352828 01-new user=alice rows=Атлас	3	2700	NEW	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:17:55.464785 02-cancel user=alice rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:18:55.153996 minute=1 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:19:55.151598 minute=2 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:20:55.151349 minute=3 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:21:55.153384 minute=4 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:22:55.154519 minute=5 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "NEW" }
+10:22:55.190195 03-reopen user=alice rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:23:55.154497 minute=6 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:24:55.153335 minute=7 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:25:55.152347 minute=8 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:26:55.154272 minute=9 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:27:55.153644 minute=10 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details={ "id": "8a95a910-74b8-4992-87e1-65de2b6e677f", "owner": "alice", "title": "Атлас", "quantity": 3, "totalRub": 2700, "status": "CANCELLED" }
+10:27:55.183525 04-bob user=bob rows= details=Выберите заказ для просмотра.
+10:28:55.155640 minute=11 rows= details=Выберите заказ для просмотра.
+10:29:55.156206 minute=12 rows= details=Выберите заказ для просмотра.
+10:30:55.158218 minute=13 rows= details=Выберите заказ для просмотра.
+10:31:55.156295 minute=14 rows= details=Выберите заказ для просмотра.
+10:32:55.158983 minute=15 rows= details=Выберите заказ для просмотра.
+10:32:55.188645 05-return user=alice rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:33:55.157495 minute=16 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:34:55.159219 minute=17 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:35:55.159171 minute=18 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:36:55.158291 minute=19 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:37:55.159056 minute=20 rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:37:55.177444 06-reload user=alice rows=Атлас	3	2700	CANCELLED	ПодробнееОтменить details=Выберите заказ для просмотра.
+10:37:55.220209 end

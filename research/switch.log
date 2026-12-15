@@ -1,0 +1,11 @@
+10:22:08.022812 Alice GET 200 {"id":"795ce857-ff76-4155-9ae8-ca0f91ab208a","owner":"alice","title":"Атлас Алисы","quantity":1,"totalRub":1000,"status":"NEW"}
+10:22:08.043605 Bob before delivery: Выберите заказ для просмотра.
+10:22:08.047977 user=bob rows=0 details={
+  "id": "795ce857-ff76-4155-9ae8-ca0f91ab208a",
+  "owner": "alice",
+  "title": "Атлас Алисы",
+  "quantity": 1,
+  "totalRub": 1000,
+  "status": "NEW"
+}
+10:22:08.122036 Bob GET 403 {"message":"Нет доступа к заказу","code":"FORBIDDEN"}

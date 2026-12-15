@@ -1,0 +1,5 @@
+10:25:00.856987 POST /api/orders bytes=16384 => 201 {"id":"50d5c9e0-a090-4e37-95b3-9d38b0db8f30","owner":"alice","title":"Атлас","quantity":2,"totalRub":2000,"status":"NEW"}
+10:25:00.862153 POST /api/orders bytes=16385 => 413 {"message":"Слишком большой запрос","code":"TOO_LARGE"}
+10:25:00.863729 PUT /api/orders bytes=35 => 405 {"message":"Метод не поддерживается","code":"METHOD_NOT_ALLOWED"}
+10:25:00.864930 GET /api/missing bytes=0 => 404 {"message":"Маршрут не найден","code":"NOT_FOUND"}
+10:25:00.870499 GET /api/orders bytes=0 => 200 [{"id":"50d5c9e0-a090-4e37-95b3-9d38b0db8f30","owner":"alice","title":"Атлас","quantity":2,"totalRub":2000,"status":"NEW"}]

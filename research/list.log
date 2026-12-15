@@ -1,0 +1,7 @@
+Alice GET 200 [{"id":"cd28f988-8c1f-40e6-9630-77fbd5a6d0a8","owner":"alice","title":"Карта Алисы","quantity":1,"totalRub":1000,"status":"NEW"}]
+Bob GET 200 []
+10:22:45.450569 list-before user=bob rows= message=
+10:22:45.501796 list-after user=bob rows=Карта Алисы	1	1000	NEW	ПодробнееОтменить message=
+Bob cancel 403 {"message":"Нет доступа к заказу","code":"FORBIDDEN"}
+10:22:45.597514 list-cancel user=bob rows=Карта Алисы	1	1000	NEW	ПодробнееОтменить message=Нет доступа к заказу
+Alice GET after attempt {"id":"cd28f988-8c1f-40e6-9630-77fbd5a6d0a8","owner":"alice","title":"Карта Алисы","quantity":1,"totalRub":1000,"status":"NEW"}
